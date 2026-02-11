@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Noob3DRenderer.vcxproj" Id="aaa6152e-6db3-4b61-b412-a3b53ceb817f" />
+</Solution>
