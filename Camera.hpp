@@ -1,5 +1,6 @@
 #pragma once
 #include "Vector3D.hpp"
+#include <vector>
 #include <cmath>
 
 class Camera {
@@ -8,6 +9,8 @@ class Camera {
 		float foc_len, yaw = 0, pitch = 0;
 		int width, height;
 	public:
+		float half_fov_x, half_fov_y;
+		std::vector<Vector3D> rays;
 		Camera(Vector3D pos, float fl, int width, int height);
 		Vector3D get_pos() {
 			return position;
@@ -42,4 +45,5 @@ class Camera {
 		void move_right(float velocity);
 		void move_up(float velocity);
 		void move_down(float velocity);
+		void calculate_rays();
 };

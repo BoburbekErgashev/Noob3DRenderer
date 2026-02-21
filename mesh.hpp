@@ -7,9 +7,18 @@
 #include "Camera.hpp"
 #include <fstream>
 #include <sstream>
+#include "color.hpp"
 
-struct triangle {
-	int v1, v2, v3;
+Vector3D rotate_x(Vector3D org, float angle);
+Vector3D rotate_y(Vector3D org, float angle);
+Vector3D world_to_camera(const Vector3D& pw, Camera& cam);
+bool same_side(Vector2D p, Vector2D ref, Vector2D v1, Vector2D v2);
+
+class Triangle {
+	public:
+		int v1, v2, v3;
+		color col;
+		Triangle(int ver1, int ver2, int ver3, color color) : v1(ver1), v2(ver2), v3(ver3), col(color) {}
 };
 
 struct edge_index {
@@ -39,13 +48,16 @@ class Mesh {
 	private:
 		Vector3D position;
 		std::vector<edge3D> processed;
-		std::vector<Vertex> vertices;
 		void process(Camera& cam);
 	public:
+		std::vector<Vertex> vertices;
 		std::vector<edge_index> edge_indecies;
 		std::vector<edge2D> projection; 
-		std::vector<triangle> triangles;
+		std::vector<Triangle> triangles;
 		Mesh(const Vector3D &pos);
+		Vector3D get_vertex_pos(int index) {
+			return vertices[index].pos_global;
+		}
 		Mesh(const Vector3D &pos, const std::string& filename);
 		void add_vertex_global(const Vector3D& vertex);
 		void add_vertex_local(const Vector3D& vertex);
@@ -54,6 +66,7 @@ class Mesh {
 		void project(Camera& cam);
 		void add_triangle(int ver1, int ver2, int ver3);
 		void add_edge(int st, int en);
+		void triangulate();
 		void update_local();
 		void update_global();
 };
